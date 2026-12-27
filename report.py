@@ -384,14 +384,15 @@ def create_benefits_pdf(
         "0 because qualifying service is below 60 months"
         if qualifying_months < 60
         else (
-            f"min({_money(last_drawn_emoluments)} * {completed_periods} / 4, "
+            f"min({_money(last_drawn_emoluments)} * 15 / 26 * "
+            f"{qualifying_months // 12}, "
             f"{_money(last_drawn_emoluments)} * 16.5, INR 2,500,000) = "
             f"{_money(benefits.gratuity_payment)}"
         )
     )
     formula_row(
         "Gratuity",
-        "0 below 60 months; otherwise min(emoluments * periods / 4, emoluments * 16.5, INR 2,500,000)",
+        "0 below 60 months; otherwise min(last-drawn wages * 15 / 26 * completed years, emoluments * 16.5, INR 2,500,000)",
         gratuity_calculation,
         _money(benefits.gratuity_payment),
     )
@@ -417,8 +418,9 @@ def create_benefits_pdf(
     )
     formula_row(
         "LHAP leave encashment",
-        "last-drawn monthly emoluments * LHAP days encashed / 60",
-        f"{_money(last_drawn_emoluments)} * {benefits.lhap_days_encashed} / 60 = "
+        "(last-drawn monthly emoluments * 50%) * LHAP days encashed / 30",
+        f"{_money(last_drawn_emoluments)} * 50% * "
+        f"{benefits.lhap_days_encashed} / 30 = "
         f"{_money(benefits.lhap_encashment)}",
         _money(benefits.lhap_encashment),
     )

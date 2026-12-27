@@ -11,7 +11,7 @@ class CalculateBenefitsTests(unittest.TestCase):
         self.assertEqual(result.monthly_assured_payout, 40_000)
         self.assertEqual(result.monthly_family_payout, 24_000)
         self.assertEqual(result.lump_sum_payment, 637_500)
-        self.assertEqual(result.gratuity_payment, 1_593_750)
+        self.assertAlmostEqual(result.gratuity_payment, 1_838_942.3076923077)
 
     def test_proportionate_payout_and_minimum_at_10_years(self):
         result = calculate_benefits(40_000, 75_000, 10, 0, 0, 0)
@@ -55,7 +55,7 @@ class CalculateBenefitsTests(unittest.TestCase):
         self.assertEqual(result.monthly_payout_after_withdrawal, 16_000)
         self.assertEqual(result.annual_payout_after_withdrawal, 192_000)
         self.assertEqual(result.monthly_family_payout, 9_600)
-        self.assertEqual(result.total_one_time_payments, 8_231_250)
+        self.assertEqual(result.total_one_time_payments, 8_476_442.307692308)
 
     def test_leave_encashment_uses_lap_first_and_caps_combined_days(self):
         result = calculate_benefits(80_000, 120_000, 25, 0, 250, 100)

@@ -42,12 +42,13 @@ On Windows, activate the environment with `.venv\Scripts\activate`.
 - The UPS lump sum is estimated as 1/10 of monthly emoluments (last basic pay
   plus dearness allowance) for each completed six-month period of qualifying
   service.
-- Gratuity is estimated as 1/4 of last-drawn monthly emoluments (Basic Pay +
-  DA) for each completed six-month period, with a minimum five years of
-  qualifying service, a 16.5-month-emoluments cap, and a ₹25 lakh cap.
+- Gratuity is estimated as last-drawn monthly wages × 15 ÷ 26 × completed
+  years of service, with a minimum five years of qualifying service, a
+  16.5-month-emoluments cap, and a ₹25 lakh cap.
 - Leave encashment uses last-drawn monthly emoluments (Basic Pay + DA): LAP is
-  paid at 1/30 per day and LHAP at half that rate. The calculator counts LAP
-  first and considers no more than 300 combined days.
+  paid at 1/30 per day. LHAP is paid at 1/30 per day of half of the
+  last-drawn monthly emoluments. The calculator counts LAP first and considers
+  no more than 300 combined days.
 - These are estimates for superannuation. Dearness relief, taxes, individual
   service-record adjustments, and other exit cases are excluded. Confirm final
   benefits and applicable ceilings against current rules and your department's

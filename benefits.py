@@ -7,6 +7,7 @@ MINIMUM_MONTHLY_PAYOUT = 10_000
 FAMILY_PAYOUT_RATE = 0.60
 LUMP_SUM_PER_SIX_MONTHS = 0.10
 MINIMUM_GRATUITY_SERVICE_MONTHS = 60
+GRATUITY_MONTHS_FACTOR = 15 / 26
 MAX_GRATUITY_EMOLUMENT_MULTIPLE = 16.5
 MAX_GRATUITY_AMOUNT = 2_500_000
 MAX_LEAVE_ENCASHMENT_DAYS = 300
@@ -80,8 +81,9 @@ def calculate_benefits(
     )
     gratuity_payment = 0.0
     if qualifying_months >= MINIMUM_GRATUITY_SERVICE_MONTHS:
+        completed_gratuity_years = qualifying_months // 12
         gratuity_payment = min(
-            last_drawn_emoluments * completed_six_month_periods / 4,
+            last_drawn_emoluments * GRATUITY_MONTHS_FACTOR * completed_gratuity_years,
             last_drawn_emoluments * MAX_GRATUITY_EMOLUMENT_MULTIPLE,
             MAX_GRATUITY_AMOUNT,
         )
@@ -95,7 +97,8 @@ def calculate_benefits(
         lap_balance_days + lhap_balance_days - lap_days_encashed - lhap_days_encashed
     )
     lap_encashment = last_drawn_emoluments * lap_days_encashed / 30
-    lhap_encashment = last_drawn_emoluments * lhap_days_encashed / 60
+    lhap_monthly_emoluments = last_drawn_emoluments * 0.5
+    lhap_encashment = lhap_monthly_emoluments * lhap_days_encashed / 30
 
     return RetirementBenefits(
         qualifying_months=qualifying_months,

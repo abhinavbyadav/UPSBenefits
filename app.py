@@ -202,8 +202,8 @@ if submitted:
         "Estimated gratuity",
         format_rupees(benefits.gratuity_payment),
         help=(
-            "1/4 of last-drawn monthly emoluments (Basic Pay + DA) for each "
-            "completed six-month period, subject to service and amount limits."
+            "Last-drawn monthly wages × 15 ÷ 26 × completed years of service, "
+            "subject to service and amount limits."
         ),
     )
 
@@ -216,7 +216,7 @@ if submitted:
     lhap_col.metric(
         f"LHAP leave encashment ({benefits.lhap_days_encashed} days)",
         format_rupees(benefits.lhap_encashment),
-        help="LHAP days are valued at half the LAP rate.",
+        help="LHAP days are valued at half of the last-drawn monthly Basic Pay + DA.",
     )
     leave_total_col.metric(
         "Total leave encashment",
@@ -264,8 +264,8 @@ if submitted:
             "are separate one-time payments; they are not the optional corpus withdrawal."
         )
         st.write(
-            "- Gratuity: 1/4 of last-drawn monthly emoluments for each completed "
-            "six-month period, for at least five years of qualifying service; "
+            "- Gratuity: last-drawn monthly wages × 15 ÷ 26 × completed years "
+            "of service, for at least five years of qualifying service; "
             "capped at 16.5 times monthly emoluments and ₹25 lakh."
         )
         st.write(
@@ -274,8 +274,8 @@ if submitted:
             f"**{benefits.excluded_leave_days} days** exceed the cap and are excluded."
         )
         st.write(
-            "- Leave encashment: LAP at 1/30 and LHAP at 1/60 of "
-            "last-drawn monthly emoluments (Basic Pay + DA) per day."
+            "- Leave encashment: LAP is 1/30 of last-drawn monthly emoluments "
+            "(Basic Pay + DA) per day; LHAP is 1/30 of half of that monthly emoluments per day."
         )
 
     st.download_button(
