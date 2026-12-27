@@ -4,7 +4,9 @@ A Streamlit calculator for estimating retirement benefits under India's Unified
 Pension Scheme (UPS). Enter monthly pay, qualifying service, LAP/LHAP leave
 balances, and corpus to estimate ongoing pension and one-time retirement
 payments. The optional corpus withdrawal is selectable with a synchronized
-slider and numeric field, up to 60%.
+slider and numeric field, up to 60%. After calculating, download a PDF summary
+with the optional name, visual comparisons of monthly and one-time benefits,
+and a second page listing formulas with the entered values and results.
 
 ## Run locally
 

@@ -1,6 +1,7 @@
 import unittest
 
 from benefits import calculate_benefits
+from report import create_benefits_pdf
 
 
 class CalculateBenefitsTests(unittest.TestCase):
@@ -97,6 +98,54 @@ class CalculateBenefitsTests(unittest.TestCase):
                 0,
                 0,
                 corpus_withdrawal_percent=61,
+            )
+
+    def test_pdf_report_includes_optional_name_and_is_a_pdf(self):
+        benefits = calculate_benefits(80_000, 127_500, 25, 0, 0, 0)
+
+        report = create_benefits_pdf(
+            name="Asha & Co",
+            benefits=benefits,
+            average_basic_pay=80_000,
+            last_drawn_emoluments=127_500,
+            corpus_amount=1_000_000,
+            lap_balance_days=30,
+            lhap_balance_days=20,
+        )
+
+        self.assertTrue(report.startswith(b"%PDF-"))
+        self.assertIn(b"Asha & Co", report)
+        self.assertIn(b"TOTAL ESTIMATED ONE-TIME PAYMENTS", report)
+        self.assertIn(b"Formula and calculation audit", report)
+        self.assertIn(b"Formula: last-drawn monthly emoluments", report)
+
+    def test_pdf_report_allows_blank_optional_name(self):
+        benefits = calculate_benefits(80_000, 127_500, 25, 0, 0, 0)
+
+        report = create_benefits_pdf(
+            name="",
+            benefits=benefits,
+            average_basic_pay=80_000,
+            last_drawn_emoluments=127_500,
+            corpus_amount=0,
+            lap_balance_days=0,
+            lhap_balance_days=0,
+        )
+
+        self.assertTrue(report.startswith(b"%PDF-"))
+
+    def test_pdf_report_rejects_name_outside_supported_character_set(self):
+        benefits = calculate_benefits(80_000, 127_500, 25, 0, 0, 0)
+
+        with self.assertRaisesRegex(ValueError, "Latin-character name"):
+            create_benefits_pdf(
+                name="नमस्ते",
+                benefits=benefits,
+                average_basic_pay=80_000,
+                last_drawn_emoluments=127_500,
+                corpus_amount=0,
+                lap_balance_days=0,
+                lhap_balance_days=0,
             )
 
 

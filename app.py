@@ -1,6 +1,7 @@
 import streamlit as st
 
 from benefits import calculate_benefits
+from report import create_benefits_pdf
 
 
 def sync_withdrawal_input_from_slider() -> None:
@@ -29,6 +30,12 @@ st.title("UPS Retirement Benefits Calculator")
 st.caption(
     "Estimate one-time retirement-date payments separately from the monthly "
     "pension expected from your retirement date onwards."
+)
+
+beneficiary_name = st.text_input(
+    "Name (optional)",
+    max_chars=80,
+    help="Use Latin characters for the name to render correctly in the PDF.",
 )
 
 st.subheader("Your details")
@@ -297,6 +304,25 @@ if submitted:
         file_name="ups-retirement-estimate.txt",
         mime="text/plain",
     )
+    try:
+        pdf_report = create_benefits_pdf(
+            name=beneficiary_name,
+            benefits=benefits,
+            average_basic_pay=average_basic_pay,
+            last_drawn_emoluments=last_drawn_emoluments,
+            corpus_amount=corpus_amount,
+            lap_balance_days=lap_balance_days,
+            lhap_balance_days=lhap_balance_days,
+        )
+    except ValueError as error:
+        st.error(f"Could not create the PDF report: {error}")
+    else:
+        st.download_button(
+            "Download PDF benefits report",
+            data=pdf_report,
+            file_name="ups-retirement-benefits-report.pdf",
+            mime="application/pdf",
+        )
 
 st.divider()
 st.caption(
